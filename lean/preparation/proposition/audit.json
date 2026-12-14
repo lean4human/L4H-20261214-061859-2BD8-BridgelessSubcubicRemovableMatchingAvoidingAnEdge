@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the graph is a cycle there are zero degree-three vertices and the bound is one, attainable away from the prescribed edge.",
+      "clause": "source-claim",
+      "conclusion": "The required size is the ceiling of the number of degree-three vertices plus two divided by three.",
+      "definitions": "The finite filter counts only degree-three vertices. The resulting matching leaves the spanning graph connected.",
+      "dependencies": "Uses finite cardinalities and Mathlib IsBridge. Degree-two suppression appears in the source proof without becoming a premise.",
+      "hypotheses": "All degrees are at most three, bridges are excluded, and the prescribed edge belongs to the graph.",
+      "nonvacuity": "The triangle is a simple bridgeless subcubic witness with a nonempty edge set and one removable edge avoiding another.",
+      "quantifiers": "Each prescribed edge in each connected bridgeless subcubic simple graph admits its own matching witness.",
+      "scope_and_credit": "The quantified claim agrees with Lemma 3.3 of the fixed Chu and Fujita edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c1168baeb5f4247ab5cb7f8f6eb9075a6681aaf8b82b410099375e5d591b218",
+  "repository": "lean4human/L4H-20261214-061859-2BD8-BridgelessSubcubicRemovableMatchingAvoidingAnEdge",
+  "reviewer_operation": "site-review-_cO4PPdyyjHIoj92NobGxxcokpB3KtsOJ-SGYmQBKTI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Each prescribed edge in each connected bridgeless subcubic simple graph admits its own matching witness. The finite filter counts only degree-three vertices. The resulting matching leaves the spanning graph connected. All degrees are at most three, bridges are excluded, and the prescribed edge belongs to the graph. The required size is the ceiling of the number of degree-three vertices plus two divided by three. When the graph is a cycle there are zero degree-three vertices and the bound is one, attainable away from the prescribed edge. The triangle is a simple bridgeless subcubic witness with a nonempty edge set and one removable edge avoiding another.",
+  "source_digest": "c776208ca39d4952e0362c044cb26c6c3ab5b15378db6e58b10c75e94fed3104",
+  "target_id": "proposition"
+}
