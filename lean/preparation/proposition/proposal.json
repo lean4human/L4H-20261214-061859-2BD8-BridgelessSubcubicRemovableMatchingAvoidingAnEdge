@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "degree three",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    (∀ v, (G.neighborSet v).ncard ≤ 3) →\n    (∀ u v, G.Adj u v → ¬ G.IsBridge s(u, v)) →\n    ∀ f ∈ G.edgeSet, ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 1 M ∧ f ∉ M ∧\n      ((Finset.univ.filter (fun v => (G.neighborSet v).ncard = 3)).card + 4) / 3 ≤ M.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8d0a4f9031d24e750e3221aa3467384b62646349",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in lemma 3.3.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in lemma 3.3.",
+      "statement": "A connected bridgeless subcubic graph with $s$ vertices of degree three has a removable matching of size at least $\\lceil(s+2)/3\\rceil$ avoiding any specified edge.",
+      "title": "Removable matchings avoiding a specified edge in subcubic graphs"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "有 $s$ 个三度顶点的连通无桥次三正则图中，对任一指定边，存在避开它且大小至少为 $\\lceil(s+2)/3\\rceil$ 的可移除匹配。",
+      "title": "次三正则图中避开指定边的可移除匹配"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BD8-BridgelessSubcubicRemovableMatchingAvoidingAnEdge",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "A connected bridgeless subcubic graph with $s$ vertices of degree three has a removable matching of size at least $\\lceil(s+2)/3\\rceil$ avoiding any specified edge.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in lemma 3.3.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-_cO4PPdyyjHIoj92NobGxxcokpB3KtsOJ-SGYmQBKTI",
+      "scope": "Page 5, Lemma 3.3",
+      "source_statement": "degree three"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-8d0a4f9031d24e750e3221aa3467384b62646349",
+    "reviewer": "site-review-_cO4PPdyyjHIoj92NobGxxcokpB3KtsOJ-SGYmQBKTI",
+    "source_sha256": "c776208ca39d4952e0362c044cb26c6c3ab5b15378db6e58b10c75e94fed3104",
+    "target_digest": "da164aac6afc7d8ea780fe3d261e8c1bfec5ab16fa8ece24ddc1342f68fe193f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 5, Lemma 3.3",
+    "path": "README.md",
+    "prior_credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+    "revision": "8d0a4f9031d24e750e3221aa3467384b62646349",
+    "sha256": "c776208ca39d4952e0362c044cb26c6c3ab5b15378db6e58b10c75e94fed3104"
+  },
+  "source_digest": "c776208ca39d4952e0362c044cb26c6c3ab5b15378db6e58b10c75e94fed3104",
+  "sources": {
+    "README.md": {
+      "sha256": "c776208ca39d4952e0362c044cb26c6c3ab5b15378db6e58b10c75e94fed3104"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphMatching {n : ℕ} (G : SimpleGraph (Fin n))\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  (M : Set (Sym2 (Fin n))) ⊆ G.edgeSet ∧\n    ∀ e ∈ M, ∀ f ∈ M, ∀ v : Fin n, v ∈ e → v ∈ f → e = f\n\ndef graphKConnected {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  k < n ∧ ∀ S : Finset (Fin n), S.card < k →\n    (G.induce ((S : Set (Fin n))ᶜ)).Connected\n\ndef graphRemovable {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ)\n    (M : Finset (Sym2 (Fin n))) : Prop :=\n  graphMatching G M ∧ graphKConnected (G.deleteEdges (M : Set (Sym2 (Fin n)))) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    (∀ v, (G.neighborSet v).ncard ≤ 3) →\n    (∀ u v, G.Adj u v → ¬ G.IsBridge s(u, v)) →\n    ∀ f ∈ G.edgeSet, ∃ M : Finset (Sym2 (Fin n)), graphRemovable G 1 M ∧ f ∉ M ∧\n      ((Finset.univ.filter (fun v => (G.neighborSet v).ncard = 3)).card + 4) / 3 ≤ M.card\n",
+    "state": "preparing",
+    "target_digest": "da164aac6afc7d8ea780fe3d261e8c1bfec5ab16fa8ece24ddc1342f68fe193f"
+  },
+  "target_id": "proposition"
+}
